@@ -6,8 +6,10 @@ from typing import List, Optional
 from algorithms.registry import AlgorithmRegistry, resolve_algorithm_key
 from cases.scenario_loader import ScenarioLoader
 from config.settings import DEFAULT_ALGORITHM
+from config.settings import OUTPUT_DIR
 from core.simulation_observers import (
     ConsoleReportObserver,
+    MSTReportObserver,
     TraceExportObserver,
     VisualizerSnapshotObserver,
 )
@@ -52,7 +54,9 @@ def run_single(yaml_path: Path, algorithm_override: Optional[str] = None) -> Sim
 
     runner = SimulationRunner(solver=solver, plan=plan, metadata=metadata)
     runner.attach(ConsoleReportObserver())
-    runner.attach(VisualizerSnapshotObserver(graph_model.nx_graph))
+    if hasattr(solver, "mst_edges"):
+        runner.attach(MSTReportObserver(solver))
+    runner.attach(VisualizerSnapshotObserver(graph_model.nx_graph, solver=solver, save_dir=OUTPUT_DIR))
     runner.attach(TraceExportObserver(solver))
     return runner.execute()
 
