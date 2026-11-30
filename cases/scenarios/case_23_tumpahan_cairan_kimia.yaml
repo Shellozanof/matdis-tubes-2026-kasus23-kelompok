@@ -3,7 +3,9 @@ title: "Tumpahan Cairan Kimia (Soda Api) di Jl. Raya Purwakarta-Padalarang, KBB"
 description: "Skenario N=21 berbasis Minimum Spanning Tree (MST). Truk tangki D 9475 AF membocorkan caustic soda (NaOH 48%) sepanjang +-8 km dari Cikalong Wetan sampai Cikamuning pada Selasa, 24 Desember 2024. MST dipakai untuk membentuk jaringan jalur koordinasi penanganan dengan total bobot jalan terkecil yang menghubungkan titik kejadian, instansi, fasilitas kesehatan, dan persimpangan jalur alternatif. Saat ruas tumpahan ditutup untuk netralisasi, MST diperbaiki dengan Subtree Repair."
 
 # Sumber topologi: OpenStreetMap (Overpass API, snapshot 2026-11-29). Edge = ruas jalan yang
-# menghubungkan dua node secara langsung (tidak melewati node lain). pos = [longitude, latitude].
+# menghubungkan dua node secara langsung (tidak melewati node lain).
+# pos = posisi node di gambar snapshot (skema, mirip peta tapi direnggangkan supaya tidak bertumpuk).
+# lat, lon = koordinat asli node.
 # Bobot = jumlah (panjang potongan jalan dalam km x faktor kelas jalan):
 #   faktor 1 = jalan lebar (arteri nasional, primer)
 #   faktor 2 = jalan sedang (sekunder, kolektor)
@@ -11,107 +13,149 @@ description: "Skenario N=21 berbasis Minimum Spanning Tree (MST). Truk tangki D 
 nodes:
   - id: 0
     label: "N-1 Kec. Cikalong Wetan"
-    pos: [107.43806, -6.73488]
+    pos: [3.0, 8.2]
+    lat: -6.73488
+    lon: 107.43806
     kategori: "titik_kejadian"
     keterangan: "Titik awal tumpahan: simpang Jl. Raya Cikalong Wetan dan Jl. Raya Cikalong Wetan-Cipeundeuy"
   - id: 1
     label: "N-2 Cikamuning"
-    pos: [107.43245, -6.78931]
+    pos: [3.4, 3.6]
+    lat: -6.78931
+    lon: 107.43245
     kategori: "titik_kejadian"
     keterangan: "Titik akhir tumpahan di Jl. Raya Purwakarta-Padalarang (Cikamuning)"
   - id: 2
     label: "N-3 Polda Jabar"
-    pos: [107.70400, -6.93706]
+    pos: [13.0, -1.8]
+    lat: -6.93706
+    lon: 107.70400
     kategori: "instansi_penanganan"
     keterangan: "Polda Jawa Barat (Tim Gegana, uji sampel zat kimia)"
   - id: 3
     label: "N-4 Polres Cimahi"
-    pos: [107.55320, -6.88517]
+    pos: [11.4, -0.2]
+    lat: -6.88517
+    lon: 107.55320
     kategori: "instansi_penanganan"
     keterangan: "Polres Cimahi (penyelidikan, wilayah hukum KBB)"
   - id: 4
     label: "N-5 Polsek Padalarang"
-    pos: [107.48774, -6.83790]
+    pos: [5.2, 1.4]
+    lat: -6.83790
+    lon: 107.48774
     kategori: "instansi_penanganan"
     keterangan: "Polsek Padalarang"
   - id: 5
     label: "N-6 Polsek Cikalong Wetan"
-    pos: [107.44529, -6.74916]
+    pos: [6.3, 7.2]
+    lat: -6.74916
+    lon: 107.44529
     kategori: "instansi_penanganan"
     keterangan: "Polsek Cikalong Wetan"
   - id: 6
     label: "N-7 RSUD Cibabat"
-    pos: [107.55042, -6.87963]
+    pos: [9.8, -1.0]
+    lat: -6.87963
+    lon: 107.55042
     kategori: "instansi_kesehatan"
     keterangan: "RSUD Cibabat Cimahi (rujukan)"
   - id: 7
     label: "N-8 Puskesmas Padalarang"
-    pos: [107.48618, -6.84394]
+    pos: [4.0, 0.0]
+    lat: -6.84394
+    lon: 107.48618
     kategori: "instansi_kesehatan"
     keterangan: "Puskesmas Padalarang"
   - id: 8
     label: "N-9 Puskesmas Sumur Bandung"
-    pos: [107.43421, -6.78501]
+    pos: [2.2, 4.4]
+    lat: -6.78501
+    lon: 107.43421
     kategori: "instansi_kesehatan"
     keterangan: "Puskesmas Sumur Bandung (di tepi ruas tumpahan)"
   - id: 9
     label: "N-10 RSUD Cikalong Wetan"
-    pos: [107.44493, -6.74369]
+    pos: [5.1, 8.5]
+    lat: -6.74369
+    lon: 107.44493
     kategori: "instansi_kesehatan"
     keterangan: "RSUD Cikalong Wetan (rujukan korban luka bakar)"
   - id: 10
     label: "N-11 DLH KBB"
-    pos: [107.51213, -6.84269]
+    pos: [10.2, 1.8]
+    lat: -6.84269
+    lon: 107.51213
     kategori: "instansi_lain"
     keterangan: "Dinas Lingkungan Hidup Kab. Bandung Barat"
   - id: 11
     label: "N-12 ALT1 Simpang Utara"
-    pos: [107.44847, -6.71954]
+    pos: [4.6, 9.7]
+    lat: -6.71954
+    lon: 107.44847
     kategori: "persimpangan"
     keterangan: "Simpang jalan arteri dengan jalan kolektor arah timur laut"
   - id: 12
     label: "N-13 ALT2 Simpang Tengah"
-    pos: [107.44384, -6.75283]
+    pos: [4.3, 6.4]
+    lat: -6.75283
+    lon: 107.44384
     kategori: "persimpangan"
     keterangan: "Simpang jalan arteri dengan jalan kolektor timur-barat (di tengah ruas tumpahan)"
   - id: 13
     label: "N-14 ALT3 Simpang Timur"
-    pos: [107.49676, -6.74754]
+    pos: [8.6, 7.4]
+    lat: -6.74754
+    lon: 107.49676
     kategori: "persimpangan"
     keterangan: "Simpang jalan kolektor jalur alternatif timur"
   - id: 14
     label: "N-15 ALT4 Simpang Timur Laut"
-    pos: [107.49829, -6.73377]
+    pos: [8.6, 9.4]
+    lat: -6.73377
+    lon: 107.49829
     kategori: "persimpangan"
     keterangan: "Simpang jalan kolektor timur laut"
   - id: 15
     label: "N-16 ALT5 Simpang Selatan"
-    pos: [107.46472, -6.80990]
+    pos: [6.0, 3.6]
+    lat: -6.80990
+    lon: 107.46472
     kategori: "persimpangan"
     keterangan: "Ujung jalur alternatif timur yang bertemu lagi dengan jalan arteri"
   - id: 16
     label: "N-17 ALT6 Simpang Barat"
-    pos: [107.40185, -6.76395]
+    pos: [1.4, 6.0]
+    lat: -6.76395
+    lon: 107.40185
     kategori: "persimpangan"
     keterangan: "Simpang jalan kolektor jalur alternatif barat"
   - id: 17
     label: "N-18 ALT7 Simpang Cipeundeuy"
-    pos: [107.35900, -6.76313]
+    pos: [-1.4, 6.6]
+    lat: -6.76313
+    lon: 107.35900
     kategori: "persimpangan"
     keterangan: "Simpang Jl. Ciburahol-Cipeundeuy dengan jalan kolektor"
   - id: 18
     label: "N-19 ALT8 Simpang Rajamandala"
-    pos: [107.34789, -6.83289]
+    pos: [-1.4, 0.8]
+    lat: -6.83289
+    lon: 107.34789
     kategori: "persimpangan"
     keterangan: "Simpang Jl. Raya Rajamandala dengan jalan dari arah Cipeundeuy"
   - id: 19
     label: "N-20 ALT9 Simpang Padalarang"
-    pos: [107.49653, -6.84273]
+    pos: [8.4, 0.6]
+    lat: -6.84273
+    lon: 107.49653
     kategori: "persimpangan"
     keterangan: "Simpang Jl. Cihaliwung dan Jl. Gedong Lima, Padalarang"
   - id: 20
     label: "N-21 GT Cikamuning"
-    pos: [107.47510, -6.81770]
+    pos: [7.0, 2.4]
+    lat: -6.81770
+    lon: 107.47510
     kategori: "tujuan"
     keterangan: "Gerbang Tol Cikamuning (tujuan)"
 
