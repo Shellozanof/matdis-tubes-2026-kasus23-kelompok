@@ -71,7 +71,22 @@ Perhitungan manual ada di [04_kruskal_manual.md](04_kruskal_manual.md).
 
 ### Subtree Repair (6 event)
 
-(Menyusul setelah `05_subtree_repair_manual.md` selesai. Yang dibandingkan: edge keluar dan masuk di tiap event, total MST tiap event, dan total akhir.)
+Perhitungan manual ada di [05_subtree_repair_manual.md](05_subtree_repair_manual.md).
+
+| Event | Manual: keluar / masuk | Program: keluar / masuk | Total manual | Total program | Hasil |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0 - 9 / 0 - 12 | [0, 9] / [0, 12] | 123.29 | 123.29 | Sama |
+| 2 | tetap | tidak berubah | 135.35 | 135.35 | Sama |
+| 3 | 0 - 12 / 12 - 16 | [0, 12] / [12, 16] | 147.39 | 147.39 | Sama |
+| 4 | 8 - 12 / 1 - 12 | [8, 12] / [1, 12] | 147.56 | 147.56 | Sama |
+| 5 | 1 - 12 / 7 - 18 | [1, 12] / [7, 18] | 160.44 | 160.44 | Sama |
+| 6 | tetap | tidak berubah | 167.91 | 167.91 | Sama |
+
+Daftar 20 edge MST akhir di perhitungan manual juga sama dengan bagian "Edge MST akhir" di terminal, dan jalur dari N-1 ke N-21 sama-sama N-1, N-18, N-19, N-8, N-5, N-21 (program: [0, 17, 18, 7, 4, 20]).
+
+Selain membandingkan hasil akhir, isi subtree S dan daftar edge penyeberang di setiap event juga kami cocokkan dengan log program di `output/output_case_23_tumpahan_cairan_kimia.json` (langkah `SUBTREE_CUT` dan `CANDIDATE_SCAN`), dan semuanya sama.
+
+Kesimpulannya, hasil program sama dengan perhitungan manual, baik untuk Kruskal maupun Subtree Repair.
 
 ## 6. Benchmark
 
