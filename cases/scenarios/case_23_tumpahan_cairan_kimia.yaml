@@ -1,0 +1,362 @@
+case_id: "case_23_tumpahan_cairan_kimia"
+title: "Tumpahan Cairan Kimia (Soda Api) di Jl. Raya Purwakarta-Padalarang, KBB"
+description: "Skenario N=21 berbasis Minimum Spanning Tree (MST). Truk tangki D 9475 AF membocorkan caustic soda (NaOH 48%) sepanjang +-8 km dari Cikalong Wetan sampai Cikamuning pada Selasa, 24 Desember 2024. MST dipakai untuk membentuk jaringan jalur koordinasi penanganan dengan total bobot jalan terkecil yang menghubungkan titik kejadian, instansi, fasilitas kesehatan, dan persimpangan jalur alternatif. Saat ruas tumpahan ditutup untuk netralisasi, MST diperbaiki dengan Subtree Repair."
+
+# Sumber topologi: OpenStreetMap (Overpass API, snapshot 2026-11-29). Edge = ruas jalan yang
+# menghubungkan dua node secara langsung (tidak melewati node lain). pos = [longitude, latitude].
+# Bobot = jumlah (panjang potongan jalan dalam km x faktor kelas jalan):
+#   faktor 1 = jalan lebar (arteri nasional, primer)
+#   faktor 2 = jalan sedang (sekunder, kolektor)
+#   faktor 3 = jalan sempit (jalan desa, akses lokal ke gedung)
+nodes:
+  - id: 0
+    label: "N-1 Kec. Cikalong Wetan"
+    pos: [107.43806, -6.73488]
+    kategori: "titik_kejadian"
+    keterangan: "Titik awal tumpahan: simpang Jl. Raya Cikalong Wetan dan Jl. Raya Cikalong Wetan-Cipeundeuy"
+  - id: 1
+    label: "N-2 Cikamuning"
+    pos: [107.43245, -6.78931]
+    kategori: "titik_kejadian"
+    keterangan: "Titik akhir tumpahan di Jl. Raya Purwakarta-Padalarang (Cikamuning)"
+  - id: 2
+    label: "N-3 Polda Jabar"
+    pos: [107.70400, -6.93706]
+    kategori: "instansi_penanganan"
+    keterangan: "Polda Jawa Barat (Tim Gegana, uji sampel zat kimia)"
+  - id: 3
+    label: "N-4 Polres Cimahi"
+    pos: [107.55320, -6.88517]
+    kategori: "instansi_penanganan"
+    keterangan: "Polres Cimahi (penyelidikan, wilayah hukum KBB)"
+  - id: 4
+    label: "N-5 Polsek Padalarang"
+    pos: [107.48774, -6.83790]
+    kategori: "instansi_penanganan"
+    keterangan: "Polsek Padalarang"
+  - id: 5
+    label: "N-6 Polsek Cikalong Wetan"
+    pos: [107.44529, -6.74916]
+    kategori: "instansi_penanganan"
+    keterangan: "Polsek Cikalong Wetan"
+  - id: 6
+    label: "N-7 RSUD Cibabat"
+    pos: [107.55042, -6.87963]
+    kategori: "instansi_kesehatan"
+    keterangan: "RSUD Cibabat Cimahi (rujukan)"
+  - id: 7
+    label: "N-8 Puskesmas Padalarang"
+    pos: [107.48618, -6.84394]
+    kategori: "instansi_kesehatan"
+    keterangan: "Puskesmas Padalarang"
+  - id: 8
+    label: "N-9 Puskesmas Sumur Bandung"
+    pos: [107.43421, -6.78501]
+    kategori: "instansi_kesehatan"
+    keterangan: "Puskesmas Sumur Bandung (di tepi ruas tumpahan)"
+  - id: 9
+    label: "N-10 RSUD Cikalong Wetan"
+    pos: [107.44493, -6.74369]
+    kategori: "instansi_kesehatan"
+    keterangan: "RSUD Cikalong Wetan (rujukan korban luka bakar)"
+  - id: 10
+    label: "N-11 DLH KBB"
+    pos: [107.51213, -6.84269]
+    kategori: "instansi_lain"
+    keterangan: "Dinas Lingkungan Hidup Kab. Bandung Barat"
+  - id: 11
+    label: "N-12 ALT1 Simpang Utara"
+    pos: [107.44847, -6.71954]
+    kategori: "persimpangan"
+    keterangan: "Simpang jalan arteri dengan jalan kolektor arah timur laut"
+  - id: 12
+    label: "N-13 ALT2 Simpang Tengah"
+    pos: [107.44384, -6.75283]
+    kategori: "persimpangan"
+    keterangan: "Simpang jalan arteri dengan jalan kolektor timur-barat (di tengah ruas tumpahan)"
+  - id: 13
+    label: "N-14 ALT3 Simpang Timur"
+    pos: [107.49676, -6.74754]
+    kategori: "persimpangan"
+    keterangan: "Simpang jalan kolektor jalur alternatif timur"
+  - id: 14
+    label: "N-15 ALT4 Simpang Timur Laut"
+    pos: [107.49829, -6.73377]
+    kategori: "persimpangan"
+    keterangan: "Simpang jalan kolektor timur laut"
+  - id: 15
+    label: "N-16 ALT5 Simpang Selatan"
+    pos: [107.46472, -6.80990]
+    kategori: "persimpangan"
+    keterangan: "Ujung jalur alternatif timur yang bertemu lagi dengan jalan arteri"
+  - id: 16
+    label: "N-17 ALT6 Simpang Barat"
+    pos: [107.40185, -6.76395]
+    kategori: "persimpangan"
+    keterangan: "Simpang jalan kolektor jalur alternatif barat"
+  - id: 17
+    label: "N-18 ALT7 Simpang Cipeundeuy"
+    pos: [107.35900, -6.76313]
+    kategori: "persimpangan"
+    keterangan: "Simpang Jl. Ciburahol-Cipeundeuy dengan jalan kolektor"
+  - id: 18
+    label: "N-19 ALT8 Simpang Rajamandala"
+    pos: [107.34789, -6.83289]
+    kategori: "persimpangan"
+    keterangan: "Simpang Jl. Raya Rajamandala dengan jalan dari arah Cipeundeuy"
+  - id: 19
+    label: "N-20 ALT9 Simpang Padalarang"
+    pos: [107.49653, -6.84273]
+    kategori: "persimpangan"
+    keterangan: "Simpang Jl. Cihaliwung dan Jl. Gedong Lima, Padalarang"
+  - id: 20
+    label: "N-21 GT Cikamuning"
+    pos: [107.47510, -6.81770]
+    kategori: "tujuan"
+    keterangan: "Gerbang Tol Cikamuning (tujuan)"
+
+edges:
+  - from: 0
+    to: 9
+    weight: 1.57  # RUAS TUMPAHAN
+    length_km: 1.45
+    jalan_utama: "Jalan Cikalong"
+    komposisi_km: {trunk: 1.39, akses: 0.06}
+  - from: 0
+    to: 11
+    weight: 2.39
+    length_km: 2.39
+    jalan_utama: "Jalan Raya Cikalong Wetan"
+    komposisi_km: {trunk: 2.39}
+  - from: 0
+    to: 12
+    weight: 2.55  # RUAS TUMPAHAN
+    length_km: 2.55
+    jalan_utama: "Jalan Cikalong"
+    komposisi_km: {trunk: 2.55}
+  - from: 0
+    to: 16
+    weight: 15.73
+    length_km: 8.00
+    jalan_utama: "Jalan Raya Cikalong Wetan-Cipeundeuy lalu jalan kolektor"
+    komposisi_km: {primary: 1.6, tertiary: 5.07, unclassified: 1.33}
+  - from: 0
+    to: 17
+    weight: 13.86
+    length_km: 13.86
+    jalan_utama: "Jalan Raya Cikalong Wetan-Cipeundeuy"
+    komposisi_km: {primary: 13.86}
+  - from: 1
+    to: 8
+    weight: 0.83  # RUAS TUMPAHAN
+    length_km: 0.61
+    jalan_utama: "Jalan Purwakarta–Cisomang–Padalarang"
+    komposisi_km: {trunk: 0.5, akses: 0.11}
+  - from: 1
+    to: 12
+    weight: 5.55  # RUAS TUMPAHAN
+    length_km: 5.55
+    jalan_utama: "Jalan Purwakarta–Cisomang–Padalarang"
+    komposisi_km: {trunk: 5.55}
+  - from: 1
+    to: 15
+    weight: 5.20
+    length_km: 5.20
+    jalan_utama: "Jalan Purwakarta–Cisomang–Padalarang"
+    komposisi_km: {trunk: 5.2}
+  - from: 1
+    to: 18
+    weight: 34.02
+    length_km: 17.08
+    jalan_utama: "jalan desa lalu Jalan Orion (ruas Rajamandala-Padalarang)"
+    komposisi_km: {trunk: 8.61, unclassified: 8.47}
+  - from: 2
+    to: 3
+    weight: 21.76
+    length_km: 21.19
+    jalan_utama: "Jalan Soekarno-Hatta"
+    komposisi_km: {trunk: 20.84, secondary: 0.13, akses: 0.22}
+  - from: 2
+    to: 6
+    weight: 22.68
+    length_km: 21.99
+    jalan_utama: "Jalan Soekarno-Hatta"
+    komposisi_km: {trunk: 21.58, secondary: 0.13, akses: 0.28}
+  - from: 2
+    to: 19
+    weight: 30.45
+    length_km: 30.08
+    jalan_utama: "Jalan Soekarno-Hatta"
+    komposisi_km: {trunk: 29.83, secondary: 0.13, akses: 0.12}
+  - from: 3
+    to: 6
+    weight: 1.49
+    length_km: 0.99
+    jalan_utama: "Jalan Jend. H. Amir Machmud"
+    komposisi_km: {trunk: 0.74, akses: 0.25}
+  - from: 3
+    to: 7
+    weight: 10.14
+    length_km: 9.72
+    jalan_utama: "Jalan Jend. H. Amir Machmud"
+    komposisi_km: {trunk: 9.51, akses: 0.21}
+  - from: 3
+    to: 19
+    weight: 9.29
+    length_km: 9.09
+    jalan_utama: "Jalan Jend. H. Amir Machmud"
+    komposisi_km: {trunk: 8.99, akses: 0.1}
+  - from: 4
+    to: 7
+    weight: 2.08
+    length_km: 1.32
+    jalan_utama: "Jalan Raya Purwakarta"
+    komposisi_km: {trunk: 0.94, akses: 0.38}
+  - from: 4
+    to: 18
+    weight: 19.59
+    length_km: 19.07
+    jalan_utama: "Jalan Orion (ruas Rajamandala-Padalarang)"
+    komposisi_km: {trunk: 18.81, akses: 0.26}
+  - from: 4
+    to: 19
+    weight: 1.91
+    length_km: 1.39
+    jalan_utama: "Jalan Cihaliwung"
+    komposisi_km: {trunk: 1.13, akses: 0.26}
+  - from: 4
+    to: 20
+    weight: 3.47
+    length_km: 2.95
+    jalan_utama: "Jalan Purwakarta–Cisomang–Padalarang"
+    komposisi_km: {trunk: 2.69, akses: 0.26}
+  - from: 5
+    to: 12
+    weight: 1.69
+    length_km: 0.57
+    jalan_utama: "Jalan Cikalong"
+    komposisi_km: {trunk: 0.01, akses: 0.56}
+  - from: 6
+    to: 7
+    weight: 9.57
+    length_km: 9.03
+    jalan_utama: "Jalan Jend. H. Amir Machmud"
+    komposisi_km: {trunk: 8.76, akses: 0.27}
+  - from: 6
+    to: 19
+    weight: 8.70
+    length_km: 8.40
+    jalan_utama: "Jalan Jend. H. Amir Machmud"
+    komposisi_km: {trunk: 8.25, akses: 0.15}
+  - from: 7
+    to: 18
+    weight: 18.43
+    length_km: 18.19
+    jalan_utama: "Jalan Orion (ruas Rajamandala-Padalarang)"
+    komposisi_km: {trunk: 18.07, akses: 0.12}
+  - from: 7
+    to: 19
+    weight: 2.90
+    length_km: 1.81
+    jalan_utama: "Jalan Gedong Lima"
+    komposisi_km: {trunk: 0.84, secondary: 0.85, akses: 0.12}
+  - from: 7
+    to: 20
+    weight: 4.00
+    length_km: 3.76
+    jalan_utama: "Jalan Purwakarta–Cisomang–Padalarang"
+    komposisi_km: {trunk: 3.64, akses: 0.12}
+  - from: 8
+    to: 12
+    weight: 5.38  # RUAS TUMPAHAN
+    length_km: 5.16
+    jalan_utama: "Jalan Purwakarta–Cisomang–Padalarang"
+    komposisi_km: {trunk: 5.05, akses: 0.11}
+  - from: 9
+    to: 12
+    weight: 1.34  # RUAS TUMPAHAN
+    length_km: 1.22
+    jalan_utama: "Jalan Cikalong"
+    komposisi_km: {trunk: 1.16, akses: 0.06}
+  - from: 10
+    to: 19
+    weight: 3.86
+    length_km: 2.62
+    jalan_utama: "Jalan Ciloa Pasirhalang"
+    komposisi_km: {trunk: 0.27, primary: 1.73, akses: 0.62}
+  - from: 11
+    to: 13
+    weight: 16.98
+    length_km: 8.49
+    jalan_utama: "(jalan kolektor tanpa nama di OSM)"
+    komposisi_km: {tertiary: 8.49}
+  - from: 11
+    to: 14
+    weight: 17.05
+    length_km: 7.42
+    jalan_utama: "(jalan kolektor tanpa nama di OSM)"
+    komposisi_km: {tertiary: 5.21, unclassified: 2.21}
+  - from: 12
+    to: 13
+    weight: 18.90
+    length_km: 9.45
+    jalan_utama: "(jalan kolektor tanpa nama di OSM)"
+    komposisi_km: {tertiary: 9.45}
+  - from: 12
+    to: 16
+    weight: 14.59
+    length_km: 7.30
+    jalan_utama: "(jalan kolektor tanpa nama di OSM)"
+    komposisi_km: {trunk: 0.01, tertiary: 7.29}
+  - from: 13
+    to: 14
+    weight: 5.46
+    length_km: 2.73
+    jalan_utama: "(jalan kolektor tanpa nama di OSM)"
+    komposisi_km: {tertiary: 2.73}
+  - from: 13
+    to: 15
+    weight: 26.66
+    length_km: 12.53
+    jalan_utama: "(jalan kolektor tanpa nama di OSM)"
+    komposisi_km: {tertiary: 10.93, unclassified: 1.6}
+  - from: 15
+    to: 20
+    weight: 1.45
+    length_km: 1.45
+    jalan_utama: "Jalan Purwakarta–Cisomang–Padalarang"
+    komposisi_km: {trunk: 1.45}
+  - from: 16
+    to: 17
+    weight: 12.06
+    length_km: 6.03
+    jalan_utama: "(jalan kolektor tanpa nama di OSM)"
+    komposisi_km: {tertiary: 6.03}
+  - from: 17
+    to: 18
+    weight: 10.83
+    length_km: 10.83
+    jalan_utama: "Ciburahol - Cipeundeuy"
+    komposisi_km: {primary: 10.83}
+  - from: 18
+    to: 19
+    weight: 19.94
+    length_km: 19.94
+    jalan_utama: "Jalan Orion (ruas Rajamandala-Padalarang)"
+    komposisi_km: {trunk: 19.94}
+  - from: 18
+    to: 20
+    weight: 21.51
+    length_km: 21.51
+    jalan_utama: "Jalan Orion (ruas Rajamandala-Padalarang)"
+    komposisi_km: {trunk: 21.51}
+  - from: 19
+    to: 20
+    weight: 3.81
+    length_km: 3.81
+    jalan_utama: "Jalan Purwakarta–Cisomang–Padalarang"
+    komposisi_km: {trunk: 3.81}
+
+execution_plan:
+  start_node: 0
+  goal_node: 20
