@@ -108,3 +108,19 @@ Edge bertanda (tumpahan) adalah ruas yang ikut terkena tumpahan soda api.
 | 38 | 18 - 19 | N-19 - N-20 | Jalan Orion (ruas Rajamandala-Padalarang) | 19.94 | 19.94x1 (arteri) | 19.94 |
 | 39 | 18 - 20 | N-19 - N-21 | Jalan Orion (ruas Rajamandala-Padalarang) | 21.51 | 21.51x1 (arteri) | 21.51 |
 | 40 | 19 - 20 | N-20 - N-21 | Jalan Purwakarta–Cisomang–Padalarang | 3.81 | 3.81x1 (arteri) | 3.81 |
+
+## Event tumpahan
+
+Saat tumpahan terjadi, ruas jalan arteri dari N-1 (Cikalong Wetan) sampai N-2 (Cikamuning) ditutup untuk netralisasi. Edge di ruas itu tidak kami hapus, karena petugas masih bisa lewat kalau terpaksa, misalnya untuk menjangkau RSUD Cikalong Wetan yang ada di tepi ruas tersebut. Bobotnya kami kali 10, sehingga ruas ini menjadi pilihan paling akhir dalam MST.
+
+Di file YAML, event ini ditulis sebagai 6 event `DYNAMIC_EDGE_WEIGHT`, satu event per edge, berurutan sepanjang ruas tumpahan:
+
+| Event | Edge (id) | Edge (nama) | Bobot lama | Bobot baru |
+| --- | --- | --- | --- | --- |
+| 1 | 0 - 9 | N-1 - N-10 | 1.57 | 15.70 |
+| 2 | 9 - 12 | N-10 - N-13 | 1.34 | 13.40 |
+| 3 | 0 - 12 | N-1 - N-13 | 2.55 | 25.50 |
+| 4 | 8 - 12 | N-9 - N-13 | 5.38 | 53.80 |
+| 5 | 1 - 12 | N-2 - N-13 | 5.55 | 55.50 |
+| 6 | 1 - 8 | N-2 - N-9 | 0.83 | 8.30 |
+
