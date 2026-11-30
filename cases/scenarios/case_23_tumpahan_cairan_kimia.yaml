@@ -358,6 +358,7 @@ edges:
     komposisi_km: {trunk: 3.81}
 
 execution_plan:
+  algorithm: "subtree_repair"
   start_node: 0
   goal_node: 20
   # Ruas jalan arteri N-1 -> N-2 (8,1 km) ditutup untuk netralisasi soda api. Bobot dikali 10:
