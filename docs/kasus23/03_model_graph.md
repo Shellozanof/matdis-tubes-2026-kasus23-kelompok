@@ -8,7 +8,7 @@ MST dari graph ini kami artikan sebagai jaringan jalur koordinasi penanganan. Se
 
 ## Node (21 node)
 
-Node N-1 sampai N-11 dan N-21 berasal dari peta Google My Maps kelompok. Titik ALT1 sampai ALT9 adalah persimpangan jalan di jalur alternatif. Kolom id adalah nomor node di file YAML.
+Node N-1 sampai N-11 dan N-21 berasal dari peta Google My Maps kelompok. Titik ALT1 sampai ALT9 (N-12 sampai N-20) kami pindahkan ke persimpangan jalan yang sebenarnya di jalur alternatif. Di peta awal, titik ALT menumpuk di jalan utama yang terkena tumpahan (ALT1 sampai ALT3 berada di satu simpang yang sama, sedangkan ALT8 dan ALT9 hampir berimpit), sehingga tidak bisa menjadi jalur alternatif saat ruas itu ditutup. Kolom id adalah nomor node di file YAML.
 
 | id | Node | Kategori | Keterangan | Lat | Lon |
 | --- | --- | --- | --- | --- | --- |
@@ -50,13 +50,34 @@ Bobot satu edge adalah jumlah panjang tiap potongan jalan (km) dikali faktor kel
 
 **bobot = jumlah (panjang potongan jalan dalam km x faktor kelas jalan)**
 
-| Faktor | Kelas jalan (OSM) | Contoh di kasus ini | Alasan |
-| --- | --- | --- | --- |
-| 1 | Arteri nasional (trunk) dan primer (primary) | Jl. Raya Purwakarta-Padalarang, Jl. Raya Cikalong Wetan-Cipeundeuy | Jalan lebar dengan minimal dua lajur, truk tangki dan mobil damkar bisa lewat dengan lancar. |
-| 2 | Sekunder (secondary) dan kolektor (tertiary) | Jl. Gedong Lima, jalur alternatif timur dan barat | Jalan sedang, lebih sempit dan berkelok, kendaraan besar harus pelan. |
-| 3 | Jalan desa (unclassified) dan akses lokal ke gedung | Jalan penghubung antar desa, jalan masuk ke puskesmas | Jalan sempit, umumnya hanya cukup untuk satu lajur efektif. |
+Panjang tiap potongan jalan berasal dari data OSM. Faktor kelas jalan kami turunkan dari waktu tempuh. Yang ingin diperkecil oleh MST adalah biaya tempuh, dan waktu tempuh sama dengan jarak dibagi kecepatan. Untuk kecepatan, kami mengacu pada Peraturan Pemerintah Nomor 34 Tahun 2006 tentang Jalan, yang menetapkan kecepatan rencana paling rendah dan lebar badan jalan paling sedikit untuk tiap fungsi jalan.
 
-Panjang jalan berasal dari data OSM, jadi bukan asumsi. Yang merupakan asumsi kami hanya faktor kelas jalan di atas.
+| Fungsi jalan | Pasal PP 34/2006 | Kecepatan rencana paling rendah | Lebar badan jalan paling sedikit | 60 / kecepatan |
+| --- | --- | --- | --- | --- |
+| Arteri primer | 13 ayat (1) | 60 km/jam | 11 m | 1 |
+| Kolektor primer | 14 ayat (1) | 40 km/jam | 9 m | 1,5 |
+| Lokal primer | 15 ayat (1) | 20 km/jam | 7,5 m | 3 |
+| Lingkungan primer | 16 ayat (1) | 15 km/jam | 6,5 m | 4 |
+
+Semakin sempit jalannya, semakin rendah kecepatan rencananya, sehingga satu kilometer butuh waktu lebih lama. Kalau arteri dijadikan patokan, perbandingan waktunya 1 : 1,5 : 3 : 4. Angka ini kami sederhanakan menjadi tiga faktor bilangan bulat:
+
+| Faktor | Kelas jalan (OSM) | Fungsi jalan acuan | Contoh di kasus ini |
+| --- | --- | --- | --- |
+| 1 | Arteri nasional (trunk) dan primer (primary) | Arteri primer, 60 km/jam | Jl. Raya Purwakarta-Padalarang, Jl. Raya Cikalong Wetan-Cipeundeuy |
+| 2 | Sekunder (secondary) dan kolektor (tertiary) | Kolektor primer, 40 km/jam (1,5 dibulatkan ke 2) | Jl. Gedong Lima, jalur alternatif timur dan barat |
+| 3 | Jalan desa (unclassified) dan akses lokal ke gedung | Lokal dan lingkungan primer, 20 dan 15 km/jam (3 dan 4 disatukan ke 3) | Jalan penghubung antar desa, jalan masuk ke puskesmas |
+
+Kelas tiap potongan jalan kami ambil dari tag OSM. Menurut panduan tag OSM Indonesia, trunk adalah jalan nasional dengan fungsi arteri primer, primary adalah jalan provinsi, dan secondary adalah jalan kabupaten.
+
+Asumsi penyederhanaan yang kami pakai:
+
+1. Faktor memakai kecepatan rencana minimum dari peraturan. Kami tidak punya data kemacetan pada jam kejadian, jadi bobot bersifat statis.
+2. Angka 1,5 dibulatkan ke 2, dan jalan lokal serta lingkungan (3 dan 4) disatukan di faktor 3, supaya hitungan manual tetap memakai bilangan bulat.
+3. Jalan primary (jalan provinsi) dimasukkan ke faktor 1 dan tertiary ke faktor 2, mengikuti tag OSM. Status resmi jalan di lapangan bisa berbeda dengan tag OSM.
+4. Data OSM diambil pada 29 November 2026, sedangkan kejadiannya Desember 2024. Jaringan jalan kami anggap tidak berubah.
+5. Semua jalan dianggap dua arah.
+
+Sumber: PP Nomor 34 Tahun 2006 tentang Jalan (https://peraturan.go.id/files/pp34-2006.pdf) dan panduan tag OSM Indonesia (https://wiki.openstreetmap.org/wiki/Id:Tag:highway=trunk).
 
 Contoh hitungan edge N-1 - N-17 (jalur barat): 1.60 km jalan primer x 1 + 5.07 km kolektor x 2 + 1.33 km jalan desa x 3 = 1.60 + 10.14 + 3.99 = **15.73**.
 
